@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+            background-color:#f0f0f0;
+        }
+
+        .calc{
+            width:300px;
+            height:400px;
+            background-color:lightblue;
+            border-radius:10px;
+            padding:10px;
+        }
+
+        .dis{
+            width:280px;
+            height:50px;
+            margin:auto;
+            display:block;
+            border-radius:5px;
+            border:none;
+            font-size:20px;
+            text-align:center;
+        }
+
+        .btm{
+            display:flex;
+            justify-content:space-around;
+            margin-top:20px;
+        }
+
+        .btm button{
+            width:55px;
+            height:35px;
+            background-color:lightcoral;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .num{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:10px;
+            margin-top:20px;
+        }
+
+        .num div{
+            background-color:white;
+            text-align:center;
+            padding:15px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calc">
+
+    <input type="text" id="display" class="dis" value="3 , 4" readonly>
+
+    <div class="btm">
+        <button onclick="add()">ADD</button>
+        <button onclick="sub()">SUB</button>
+        <button onclick="mul()">MUL</button>
+        <button onclick="div()">DIV</button>
+    </div>
+
+    <div class="num">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+        <div>6</div>
+        <div>7</div>
+        <div>8</div>
+        <div>9</div>
+    </div>
+
+</div>
+
+<script>
+    let a = 3;
+    let b = 4;
+
+    function add(){
+        alert(a + b);
+    }
+
+    function sub(){
+        alert(a - b);
+    }
+
+    function mul(){
+        alert(a * b);
+    }
+
+    function div(){
+        alert(a / b);
+    }
+</script>
+
+</body>
+</html>

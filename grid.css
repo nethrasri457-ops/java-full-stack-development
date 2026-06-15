@@ -1,0 +1,61 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: grid;
+
+    /* Create columns */
+    grid-template-columns: 1fr 3fr 1fr;
+
+    /* Create rows */
+    grid-template-rows: 80px 300px 80px;
+
+    /* Space between items */
+    gap: 10px;
+
+    /* Named Grid Areas */
+    grid-template-areas:
+        "header header header"
+        "sidebar content extra"
+        "footer footer footer";
+
+    height: 100vh;
+    padding: 10px;
+}
+
+/* Assigning Areas */
+
+.header {
+    grid-area: header;
+    background: lightblue;
+    text-align: center;
+    padding: 25px;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background: lightgreen;
+    padding: 20px;
+}
+
+.content {
+    grid-area: content;
+    background: lightcoral;
+    padding: 20px;
+}
+
+.extra {
+    grid-area: extra;
+    background: lightyellow;
+    padding: 20px;
+}
+
+.footer {
+    grid-area: footer;
+    background: lightgray;
+    text-align: center;
+    padding: 25px;
+}

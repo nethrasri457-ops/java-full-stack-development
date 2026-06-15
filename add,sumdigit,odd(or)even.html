@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="num1" placeholder="Enter a number">
+    <input type="text" id="num2" placeholder="Enter a number">
+    <button onclick="display()">ODD OR EVEN</button>
+    <h1 id="result"></h1>
+    <script>
+        function display(){
+            let a=document.getElementById("num1").value;
+            let b=document.getElementById("num2").value;
+            let sum=Number(a)+Number(b);
+            let rem=0;
+            let result=0;
+            while(sum<0){
+                rem=sum%10;
+                result+=rem;
+                sum=sum/10;
+            }
+            if(result%2===0){
+                document.getElementById("result").textContent="The sum of the digits is even: "+result;
+            }
+            else{
+                document.getElementById("result").textContent="The sum of the digits is odd: "+result;
+            }
+        }
+    </Script>
+</body>
+</html>

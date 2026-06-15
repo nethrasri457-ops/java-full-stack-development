@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let s=Number(prompt("enter the seat no: "))
+        let c=Number(prompt("enter the class: "))
+        if(c===3){
+        let r=s%8
+        if(r===1||r===4){
+            document.write("3LB")
+        }
+        else if(r===2||r===5){
+            document.write("3MB")
+        }
+        else if(r===3||r===6){
+            document.write("3UB")
+        }
+        else if(r===7){
+            document.write("3SLB")
+        }
+        else if(r===0){
+            document.write("3SUB")
+        }
+    }
+    else{
+       let r=s%6
+        if(r===1||r===3){
+            document.write("2LB")
+        }
+        else if(r===2||r===4){
+            document.write("2uB")
+        }
+        else if(r===5){
+            document.write("2SLB")
+        }
+        else if(r===0){
+            document.write("2SUB")
+        } 
+    }
+    </script>
+
+
+</body>
+</html>

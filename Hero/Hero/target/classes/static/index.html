@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hero</title>
+</head>
+<body style="background: linear-gradient(mediumpurple); >
+<form id="heroForm" style="align: center">
+    <h1 style="background-color: lightgrey"  >🦸Hero name:</h1>
+    <input type="text" id="name" placeholder="Enter your name">
+    <h1 style="background-color: lightgrey">✨Power:</h1>
+    <input type="text" id="power" placeholder="Enter your name">
+    <button type="submit">Add Hero</button>
+</form>
+<h2>heroes</h2>
+<ul  id="heroList"></ul>
+    <script>
+
+            const form = document.getElementById("heroForm");
+            const list = document.getElementById("heroList");
+            //load heroes on pages open
+            fetch("/heroes").then(res=>res.json())//this gives only a raw jso,.json convert json->jso
+                .then(data=>data.forEach(h=>addHero(h)));//adds the data(addHero function is defined at bottom)
+            form.addEventListener("submit", e => {
+
+                const hero={
+                    name:document.getElementById("name").value,
+                    power:document.getElementById("power").value
+                };//storing both input in one jso
+                fetch("/heroes", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(hero)//convert jso->json
+                })
+                    .then(res=>res.json())//after 
+                    .then(h=>addHero(h));
+                form.reset();
+            });
+            function addHero(hero){
+                const li=document.createElement("li");
+                li.textContent=hero.name+"-"+hero.power;
+                list.appendChild(li);
+            }
+
+    </script>
+</body>
+</html>

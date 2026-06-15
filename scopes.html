@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Variable scope</h1>
+    <!--var let const-->
+    <script>
+        var a=100//can be redeclared and reassigned
+        console.log(a)
+        var a=20
+        console.log(a)
+        let b=300//cannot redeclared but can be reassigned
+        console.log("b"+b)
+        b=40
+        console.log("b"+b)
+        const c=500 //cannot be redeclared and cannot be reasssigned
+        console.log("c"+c)
+       if(true){
+        var a="var is inside the block"
+        let b="let is inside the block"
+        const c="const is inside the block"
+       }
+       console.log(a)//var is a global scope and can be accessed outside the block.let and const are local scope it cannot be accessed outside the block.
+    </script>
+    
+</body>
+</html>

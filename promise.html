@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="output"></p>
+
+    <script>
+    let mypromise=new Promise((resolve,reject)=>{
+        let success=true;
+        if(success){
+            resolve("send my ticket");
+        }
+        else{
+            reject("send my money back,i book flight ticket");
+        }
+    });
+    mypromise.then(result=>{
+       document.getElementById("output").innerText = result;;
+    }).catch(error=>{
+        document.getElementById("output").innerText = error;;
+    });
+
+    </script>
+</body>
+</html>

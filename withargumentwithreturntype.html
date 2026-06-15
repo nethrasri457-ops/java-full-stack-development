@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>with argument with return type</h1>
+    <input type="text" id="num1" placeholder="Enter first number">
+    <input type="text" id="num2" placeholder="Enter second number">
+    <button onclick="dis()">ADD</button>
+    <h1 id="result"></h1>   
+    <script>
+        function dis(){
+           let a=document.getElementById("num1").value;
+           let b=document.getElementById("num2").value;
+           let n=add(Number(a),Number(b));
+           document.getElementById("result").textContent="The sum is: "+n;
+        } 
+        function add(x,y){
+            let sum=x+y;
+            return sum;
+        }   
+        </script>
+</body>
+</html>

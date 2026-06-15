@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafe Day</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            background-image: url('https://img.freepik.com/premium-photo/modern-coffee-shop-interior-design-concept-with-trendy-cozy-atmosphere-high-resolution-photo-re_980716-201328.jpg?w=996');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        #tit{
+            text-align: center;
+        }
+
+        #coffee{
+            width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+
+            border: 3px solid #6F4E37;
+            border-radius: 20px;
+
+            background-color: rgba(255,255,255,0.8);
+
+            text-align: center;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        #coffee h2{
+            color: #6F4E37;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color:white" id="tit" >Welcome to cafe Day</h1>
+    <br>
+    <div id="coffee">
+        <h2>Our Coffee Menu</h2>
+        <button onclick="orderCoffee('cappuccino')">Cappuccino</button>
+        <button onclick="orderCoffee('espresso')">Espresso</button>
+        <button onclick="orderCoffee('filter coffee')">filter coffee</button>
+
+        <h2>order placed</h2>
+        <ul  id="orderList"></ul>
+    </div>
+
+    <script>
+        const list = document.getElementById("orderList");
+        function orderCoffee(type) {
+
+            fetch(`http://localhost:8080/coffee/${type}`)
+                .then(res => res.json())
+                .then(data=>data.forEach(h=>orderCoffee(type)));
+
+                fetch(`http://localhost:8080/coffee/${type}`, {
+                method: 'POST',
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(type)
+            })
+                .then(res => res.json())
+                .then(h=>orderCoffee(type));
+
+        }
+        function orderCoffee(type){
+            const li=document.createElement("li");
+            li.textContent=type;
+            list.appendChild(li);
+        }
+    </script>
+</body>
+</html>
